@@ -1,30 +1,24 @@
 @import "tailwindcss";
 
+/* ch4n.co.kr 메인 사이트와 같은 글꼴과 색. 모서리는 전부 직각이라 rounded-* 를 쓰지 않는다 */
 @theme {
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --font-sans: Saira, "Noto Sans KR", sans-serif;
+  --font-display: Orbitron, Saira, "Noto Sans KR", sans-serif;
 
-  /* ink: 배경 계열(어두운 순서), fog: 텍스트 계열 */
-  --color-ink-950: #101116;
-  --color-ink-900: #15171d;
-  --color-ink-800: #1b1e25;
-  --color-ink-700: #242832;
-  --color-ink-600: #2f3440;
-  --color-ink-500: #3d4351;
-  --color-fog-500: #868da0;
-  --color-fog-300: #b4bac9;
-  --color-fog-100: #e9ebf1;
+  --color-background: #0c0c0c; /* 본문 바탕 */
+  --color-rail: #161616; /* 상단/하단 바, 채팅 */
+  --color-surface: #1a1a1a; /* 패널, 참가자 타일 */
+  --color-raised: #272727; /* 입력창, 버튼, 메뉴 */
+  --color-lifted: #3a3a3a; /* 버튼 hover, 입력창 포커스 */
+  --color-primary: #9dff8e; /* 강조색 */
+  --color-ink: #111111; /* 강조색 면 위의 글자 */
+  --color-muted: #a4afb5; /* 보조 글자 */
+  --color-danger: #ff9b9b; /* 종료, 꺼짐, 오류 */
+  --color-warning: #ffd479; /* 주의 */
+}
 
-  /* cord: 브랜드 인디고, spot: 화면 공유 스포트라이트, alert: 종료/음소거 */
-  --color-cord-400: #96a2fa;
-  --color-cord-500: #7c8cf8;
-  --color-cord-600: #6472ea;
-  --color-cord-700: #5261d3;
-  --color-spot-400: #f0b160;
-  --color-spot-500: #e29c43;
-  --color-alert-500: #e96a6a;
-  --color-alert-600: #d95555;
+:root {
+  color-scheme: dark;
 }
 
 html,
@@ -41,17 +35,49 @@ body {
 }
 
 body {
-  @apply bg-ink-950 font-sans text-fog-100 antialiased;
+  @apply bg-background font-sans text-[#eeeeee] antialiased;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-ink-500) transparent;
+  scrollbar-color: #454545 transparent;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cord-500);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* 글자 입력창은 테두리처럼 보이지 않게 면 색으로 포커스를 나타낸다 */
+input:not([type="range"]):focus-visible {
+  outline: none;
+  background-color: var(--color-lifted);
+  caret-color: var(--color-primary);
+}
+
+/* 볼륨 슬라이더: 트랙과 채움은 Slider.tsx 가 그리고, 여기서는 각진 손잡이만 그린다 */
+.slider {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 16px;
+  background: var(--color-primary);
+}
+.slider::-moz-range-thumb {
+  width: 8px;
+  height: 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-primary);
 }
 
 /* 투명 배경(전체화면 채팅) 위에서 텍스트가 어떤 영상 위에서도 읽히도록 하는 외곽선 */

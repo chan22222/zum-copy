@@ -38,14 +38,16 @@ export default function Room({ roomId, userName, onLeave }: Props) {
   const copiedTimerRef = useRef<number | undefined>(undefined)
   const fsRef = useRef<HTMLDivElement>(null)
 
+  // 전체화면에서는 그 안의 채팅이 보이는지가 기준이다
+  const chatVisible = fsTileId ? fsChatOpen : chatOpen
   useEffect(() => {
-    if (chatOpen) {
+    if (chatVisible) {
       seenCountRef.current = room.messages.length
       setUnread(0)
     } else {
       setUnread(room.messages.length - seenCountRef.current)
     }
-  }, [room.messages, chatOpen])
+  }, [room.messages, chatVisible])
 
   useEffect(() => () => window.clearTimeout(copiedTimerRef.current), [])
 
@@ -182,27 +184,27 @@ export default function Room({ roomId, userName, onLeave }: Props) {
         ) : null
       })}
 
-      <header className="flex items-center gap-2 border-b border-ink-700 px-4 py-2.5">
-        <span className="hidden font-semibold tracking-tight sm:inline">Virtual Meeting</span>
-        <span className="rounded-md bg-ink-700 px-2 py-1 font-mono text-xs text-fog-300">
+      <header className="flex h-14 shrink-0 items-center gap-2 bg-rail px-4">
+        <span className="mr-2 hidden font-display text-lg font-bold whitespace-nowrap sm:inline">Virtual Meeting</span>
+        <span title={roomId} className="min-w-0 truncate text-sm text-muted">
           {roomId}
         </span>
         <button
           type="button"
           onClick={copyInvite}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-fog-300 transition-colors hover:bg-ink-700 hover:text-fog-100"
+          className="flex h-8 shrink-0 items-center gap-1.5 bg-raised px-3 text-sm transition-colors hover:bg-primary hover:text-ink"
         >
           <LinkIcon className="h-3.5 w-3.5" />
           {copied ? '복사됨!' : '초대 링크 복사'}
         </button>
-        <span className="ml-auto text-sm text-fog-500">{tiles.length}명 참여 중</span>
+        <span className="ml-auto shrink-0 text-sm text-muted">{tiles.length}명 참여 중</span>
       </header>
 
       <div className="relative flex min-h-0 flex-1">
         <main className="flex min-w-0 flex-1 flex-col">
           {stage ? (
             stripSide ? (
-              <div className="flex min-h-0 flex-1 gap-2 p-3">
+              <div className="flex min-h-0 flex-1 gap-2 p-2">
                 {strip.length > 0 && (
                   <div className="flex w-28 shrink-0 flex-col gap-2 overflow-y-auto sm:w-40">
                     {strip.map((tile) => renderTile(tile, 'rail'))}
@@ -212,16 +214,16 @@ export default function Room({ roomId, userName, onLeave }: Props) {
               </div>
             ) : (
               <>
-                <div className="min-h-0 flex-1 p-3">{renderTile(stage, 'stage')}</div>
+                <div className="min-h-0 flex-1 p-2">{renderTile(stage, 'stage')}</div>
                 {strip.length > 0 && (
-                  <div className="flex h-28 gap-2 overflow-x-auto px-3 pb-1">
+                  <div className="flex h-28 shrink-0 gap-2 overflow-x-auto px-2 pb-2">
                     {strip.map((tile) => renderTile(tile, 'strip'))}
                   </div>
                 )}
               </>
             )
           ) : (
-            <div className="grid min-h-0 flex-1 auto-rows-[minmax(9rem,1fr)] grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-3 overflow-y-auto p-4">
+            <div className="grid min-h-0 flex-1 auto-rows-[minmax(9rem,1fr)] grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-2 overflow-y-auto p-2">
               {tiles.map((tile) => renderTile(tile, 'grid'))}
             </div>
           )}
@@ -235,6 +237,7 @@ export default function Room({ roomId, userName, onLeave }: Props) {
             cameras={room.cameras}
             cameraId={room.cameraId}
             onMicGainChange={room.setMicGain}
+            onRefreshCameras={room.refreshCameras}
             onSelectCamera={(deviceId) => void room.selectCamera(deviceId)}
             onToggleMic={() => void room.toggleMic()}
             onToggleCamera={() => void room.toggleCamera()}
@@ -254,13 +257,13 @@ export default function Room({ roomId, userName, onLeave }: Props) {
         )}
 
         {isPortraitTouch && !rotateHintDismissed && (
-          <div className="absolute top-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-lg border border-ink-600 bg-ink-800/95 px-3 py-2 text-xs whitespace-nowrap text-fog-100 shadow-lg">
+          <div className="absolute top-11 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 bg-raised px-3 py-2 text-xs whitespace-nowrap">
             화면을 가로로 돌리면 더 잘 보여요
             <button
               type="button"
               onClick={() => setRotateHintDismissed(true)}
               aria-label="안내 닫기"
-              className="text-fog-500 transition-colors hover:text-fog-100"
+              className="text-muted transition-colors hover:text-white"
             >
               <CloseIcon className="h-3.5 w-3.5" />
             </button>
@@ -270,25 +273,35 @@ export default function Room({ roomId, userName, onLeave }: Props) {
         {room.notice && (
           <div
             role="status"
-            className="absolute bottom-24 left-1/2 z-30 -translate-x-1/2 rounded-lg border border-ink-600 bg-ink-700 px-4 py-2 text-sm text-fog-100 shadow-lg"
+            className="absolute bottom-24 left-1/2 z-30 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 bg-raised px-4 py-2.5 text-sm break-keep text-warning"
           >
             {room.notice}
           </div>
         )}
 
         {room.status !== 'connected' && (
-          <div className="absolute inset-0 z-40 flex items-center justify-center bg-ink-950/85">
-            <p className="text-sm text-fog-300">
-              {room.status === 'connecting'
-                ? '서버에 연결하는 중…'
-                : '서버에 연결할 수 없습니다. 자동으로 다시 시도합니다.'}
-            </p>
+          <div className="absolute inset-0 z-40 flex items-center justify-center bg-background/85 px-4">
+            <div className="flex flex-col items-center gap-4 bg-raised px-5 py-4 text-sm">
+              <p className="break-keep">
+                {room.status === 'connecting'
+                  ? '서버에 연결하는 중…'
+                  : '서버에 연결할 수 없습니다. 자동으로 다시 시도합니다.'}
+              </p>
+              {/* 이 안내가 아래 조작 바를 덮으므로 나가는 길을 여기에도 둔다 */}
+              <button
+                type="button"
+                onClick={onLeave}
+                className="h-9 bg-danger px-4 font-semibold text-ink transition-colors hover:bg-white"
+              >
+                나가기
+              </button>
+            </div>
           </div>
         )}
       </div>
 
       {fsTile && (
-        <div ref={fsRef} className="fixed inset-0 z-50 bg-ink-950">
+        <div ref={fsRef} className="fixed inset-0 z-50 bg-background">
           <div
             className="h-full w-full"
             onDoubleClick={exitFullscreen}
@@ -308,10 +321,10 @@ export default function Room({ roomId, userName, onLeave }: Props) {
               aria-label={fsChatOpen ? '채팅 숨기기' : '채팅 표시'}
               aria-pressed={fsChatOpen}
               title={fsChatOpen ? '채팅 숨기기' : '채팅 표시'}
-              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
+              className={`flex h-10 w-10 items-center justify-center transition-colors ${
                 fsChatOpen
-                  ? 'bg-cord-600 text-white hover:bg-cord-500'
-                  : 'bg-ink-800/80 text-fog-100 hover:bg-ink-600'
+                  ? 'bg-primary text-ink hover:bg-white'
+                  : 'bg-black/75 text-white hover:bg-lifted'
               }`}
             >
               <ChatIcon className="h-5 w-5" />
@@ -321,7 +334,7 @@ export default function Room({ roomId, userName, onLeave }: Props) {
               onClick={exitFullscreen}
               aria-label="전체화면 종료"
               title="전체화면 종료"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-800/80 text-fog-100 transition-colors hover:bg-ink-600"
+              className="flex h-10 w-10 items-center justify-center bg-black/75 text-white transition-colors hover:bg-lifted"
             >
               <CloseIcon className="h-5 w-5" />
             </button>

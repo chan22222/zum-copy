@@ -33,31 +33,27 @@ export default function ChatPanel({ messages, selfId, onSend, onClose, overlay =
 
   // 오버레이 모드: 배경은 완전 투명, 텍스트는 외곽선으로 가독성 확보
   const outline = overlay ? 'text-outline' : ''
-  const bodyText = overlay ? 'text-fog-100 text-outline' : 'text-fog-300'
-  const subText = overlay ? 'text-fog-300 text-outline' : 'text-fog-500'
+  const bodyText = overlay ? 'font-medium text-white text-outline' : 'text-[#dddddd]'
+  const subText = overlay ? 'font-semibold text-white/90 text-outline' : 'text-muted'
 
   return (
     <aside
       className={
         overlay
           ? 'absolute inset-y-0 right-0 z-20 flex w-80 max-w-[85vw] flex-col pt-14 sm:pt-0'
-          : 'absolute inset-y-0 right-0 z-20 flex w-full flex-col border-l border-ink-700 bg-ink-900 sm:max-w-sm lg:static lg:w-80 lg:max-w-none'
+          : 'absolute inset-y-0 right-0 z-20 flex w-full flex-col bg-rail sm:static sm:w-64 md:w-80'
       }
     >
-      <div
-        className={`flex items-center justify-between px-4 py-3 ${
-          overlay ? '' : 'border-b border-ink-700'
-        }`}
-      >
+      <div className="flex items-center justify-between px-4 py-3">
         <h2 className={`text-sm font-semibold ${outline}`}>채팅</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="채팅 닫기"
-          className={`rounded-md p-1 transition-colors ${
+          className={`p-1 transition-colors ${
             overlay
-              ? 'text-fog-100/80 hover:bg-ink-950/50 hover:text-fog-100'
-              : 'text-fog-500 hover:bg-ink-700 hover:text-fog-100'
+              ? 'bg-black/75 text-white hover:bg-primary hover:text-ink'
+              : 'text-muted hover:bg-raised hover:text-white'
           }`}
         >
           <CloseIcon className="h-4 w-4" />
@@ -80,12 +76,12 @@ export default function ChatPanel({ messages, selfId, onSend, onClose, overlay =
               <div className="flex items-baseline gap-2">
                 <span
                   className={`text-sm font-semibold ${
-                    msg.peerId === selfId ? 'text-cord-400' : 'text-fog-100'
+                    msg.peerId === selfId ? 'text-primary' : 'text-white'
                   } ${outline}`}
                 >
                   {msg.name}
                 </span>
-                <time className={`font-mono text-[10px] ${subText}`}>{formatTime(msg.ts)}</time>
+                <time className={`text-xs tabular-nums ${subText}`}>{formatTime(msg.ts)}</time>
               </div>
               <p className={`mt-0.5 text-sm leading-relaxed break-words whitespace-pre-wrap ${bodyText}`}>
                 {msg.text}
@@ -97,9 +93,7 @@ export default function ChatPanel({ messages, selfId, onSend, onClose, overlay =
 
       <form
         onSubmit={handleSubmit}
-        className={`p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${
-          overlay ? '' : 'border-t border-ink-700'
-        }`}
+        className="p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       >
         <div className="flex gap-2">
           <label htmlFor="chat-input" className="sr-only">
@@ -112,13 +106,13 @@ export default function ChatPanel({ messages, selfId, onSend, onClose, overlay =
             placeholder="메시지 보내기"
             maxLength={2000}
             autoComplete="off"
-            className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-base placeholder:text-fog-500 focus:border-cord-500 sm:text-sm ${
-              overlay ? 'border-fog-500/40 bg-ink-950/60' : 'border-ink-600 bg-ink-800'
+            className={`h-11 min-w-0 flex-1 px-3 text-base sm:text-sm ${
+              overlay ? 'bg-black/75 placeholder:text-white/80' : 'bg-raised placeholder:text-muted'
             }`}
           />
           <button
             type="submit"
-            className="rounded-lg bg-cord-600 px-3.5 text-sm font-medium text-white transition-colors hover:bg-cord-500"
+            className="bg-primary px-4 text-sm font-semibold text-ink transition-colors hover:bg-white"
           >
             전송
           </button>

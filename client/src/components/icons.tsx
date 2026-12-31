@@ -7,8 +7,8 @@ function Svg({ children, ...props }: SVGProps<SVGSVGElement>) {
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
       aria-hidden="true"
       {...props}
     >
@@ -44,7 +44,7 @@ export function CameraIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
       <path d="m22 8-6 4 6 4V8Z" />
-      <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+      <rect width="14" height="12" x="2" y="6" />
     </Svg>
   )
 }
@@ -52,8 +52,8 @@ export function CameraIcon(props: SVGProps<SVGSVGElement>) {
 export function CameraOffIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <path d="M10.66 6H14a2 2 0 0 1 2 2v2.34l1 1L22 8v8" />
-      <path d="M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2l12 12" />
+      <path d="M10.66 6H16v4.34l1 1L22 8v8" />
+      <path d="M16 16v2H2V6h4l12 12" />
       <line x1="2" x2="22" y1="2" y2="22" />
     </Svg>
   )
@@ -62,7 +62,7 @@ export function CameraOffIcon(props: SVGProps<SVGSVGElement>) {
 export function MonitorIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <rect width="20" height="14" x="2" y="3" rx="2" />
+      <rect width="20" height="14" x="2" y="3" />
       <line x1="8" x2="16" y1="21" y2="21" />
       <line x1="12" x2="12" y1="17" y2="21" />
     </Svg>
@@ -72,7 +72,7 @@ export function MonitorIcon(props: SVGProps<SVGSVGElement>) {
 export function ChatIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <path d="M21 17H7l-4 4V3h18z" />
     </Svg>
   )
 }
@@ -106,10 +106,10 @@ export function ChevronUpIcon(props: SVGProps<SVGSVGElement>) {
 export function ExpandIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Svg {...props}>
-      <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-      <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-      <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-      <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+      <path d="M8 3H3v5" />
+      <path d="M21 8V3h-5" />
+      <path d="M3 16v5h5" />
+      <path d="M16 21h5v-5" />
     </Svg>
   )
 }

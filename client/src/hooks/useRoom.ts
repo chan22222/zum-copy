@@ -540,6 +540,7 @@ export function useRoom(roomId: string, userName: string) {
     cameras,
     cameraId,
     setMicGain,
+    refreshCameras,
     selectCamera,
     toggleMic,
     toggleCamera,

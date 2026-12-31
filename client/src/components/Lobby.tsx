@@ -50,34 +50,29 @@ export default function Lobby({ initialRoom, onJoin }: Props) {
   }
 
   return (
-    <div className="relative flex min-h-full items-center justify-center overflow-hidden px-4 py-10">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-cord-600/15 blur-[120px]"
-      />
-
-      <main className="relative w-full max-w-md">
+    <div className="flex min-h-full items-center justify-center px-4 py-10">
+      <main className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold tracking-tight">Virtual Meeting</h1>
+          <h1 className="font-display text-3xl font-bold">Virtual Meeting</h1>
         </div>
 
-        <div className="rounded-2xl border border-ink-700 bg-ink-900 p-6 sm:p-8">
+        <div className="bg-surface p-6 sm:p-8">
           {invited ? (
-            <p className="mb-6 text-sm leading-relaxed text-fog-300">
-              <span className="rounded-md bg-ink-700 px-1.5 py-0.5 font-mono text-cord-400">
+            <p className="mb-6 text-sm leading-relaxed break-keep text-muted">
+              <span className="bg-raised px-1.5 py-0.5 font-medium break-all text-primary">
                 {initialRoom}
               </span>{' '}
               방으로 초대받았습니다. 이름을 입력하면 바로 참여할 수 있어요.
             </p>
           ) : (
-            <p className="mb-6 text-sm leading-relaxed text-fog-300">
+            <p className="mb-6 text-sm leading-relaxed text-muted">
               음성 대화, 카메라, 화면 공유, 채팅 서비스
             </p>
           )}
 
           <form onSubmit={handleJoinExisting} className="space-y-4">
             <div>
-              <label htmlFor="lobby-name" className="mb-1.5 block text-sm font-medium text-fog-300">
+              <label htmlFor="lobby-name" className="mb-1.5 block text-sm font-medium text-muted">
                 이름
               </label>
               <input
@@ -91,7 +86,7 @@ export default function Lobby({ initialRoom, onJoin }: Props) {
                 }}
                 placeholder="회의에서 표시될 이름"
                 autoComplete="name"
-                className="w-full rounded-lg border border-ink-600 bg-ink-800 px-3.5 py-2.5 text-fog-100 placeholder:text-fog-500 focus:border-cord-500"
+                className="w-full bg-raised px-3.5 py-2.5 placeholder:text-muted"
               />
             </div>
 
@@ -99,7 +94,7 @@ export default function Lobby({ initialRoom, onJoin }: Props) {
               <button
                 type="button"
                 onClick={() => join(initialRoom)}
-                className="w-full rounded-lg bg-cord-600 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-cord-500"
+                className="w-full bg-primary px-4 py-2.5 font-semibold text-ink transition-colors hover:bg-white"
               >
                 통화 참여
               </button>
@@ -108,17 +103,12 @@ export default function Lobby({ initialRoom, onJoin }: Props) {
                 <button
                   type="button"
                   onClick={() => join(generateRoomCode())}
-                  className="w-full rounded-lg bg-cord-600 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-cord-500"
+                  className="w-full bg-primary px-4 py-2.5 font-semibold text-ink transition-colors hover:bg-white"
                 >
                   새 통화 시작
                 </button>
 
-                <div className="flex items-center gap-3 text-xs text-fog-500">
-                  <div className="h-px flex-1 bg-ink-600" />
-                  또는 코드로 참여
-                  <div className="h-px flex-1 bg-ink-600" />
-                </div>
-
+                <p className="mb-1.5 pt-4 text-sm font-medium text-muted">또는 코드로 참여</p>
                 <div className="flex gap-2">
                   <label htmlFor="lobby-code" className="sr-only">
                     방 코드
@@ -135,11 +125,11 @@ export default function Lobby({ initialRoom, onJoin }: Props) {
                     placeholder="방 코드 입력"
                     autoComplete="off"
                     spellCheck={false}
-                    className="min-w-0 flex-1 rounded-lg border border-ink-600 bg-ink-800 px-3.5 py-2.5 font-mono text-sm text-fog-100 placeholder:font-sans placeholder:text-fog-500 focus:border-cord-500"
+                    className="min-w-0 flex-1 bg-raised px-3.5 py-2.5 placeholder:text-muted"
                   />
                   <button
                     type="submit"
-                    className="rounded-lg border border-ink-600 bg-ink-700 px-4 py-2.5 font-medium text-fog-100 transition-colors hover:bg-ink-600"
+                    className="bg-raised px-5 py-2.5 font-medium transition-colors hover:bg-primary hover:text-ink"
                   >
                     참여
                   </button>
@@ -148,17 +138,17 @@ export default function Lobby({ initialRoom, onJoin }: Props) {
             )}
 
             {error && (
-              <p role="alert" className="text-sm text-alert-500">
+              <p role="alert" className="text-sm text-danger">
                 {error}
               </p>
             )}
           </form>
         </div>
 
-        <p className="mt-6 text-center text-xs leading-relaxed text-fog-500">
+        <p className="mt-6 text-center text-xs leading-relaxed text-muted">
           설치나 가입 없이 상대에게 초대 링크만 보내세요.
         </p>
-        <p className="mt-2 text-center text-xs text-fog-500/60">powered by chan</p>
+        <p className="mt-2 text-center text-xs text-muted/80">powered by chan</p>
       </main>
     </div>
   )
